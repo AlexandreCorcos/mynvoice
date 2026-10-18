@@ -182,6 +182,10 @@ system (support button, progress bar; Stripe/PayPal/BMC structure prepared, not 
 - **Future-ready (do not implement):** multi-user companies/teams, roles, recurring invoices,
   Stripe/PayPal, notifications.
 - **Modular, separation of concerns;** scalable from day one.
+- **Host nginx → loopback, never a container IP.** `/etc/nginx/sites-available/mynvoice.com` proxies
+  app/apex to `127.0.0.1:18100` (frontend) and `api.mynvoice.com` to `127.0.0.1:18101` (backend),
+  published by `docker-compose.prod.yml`. A container IP changes on a reboot or a redeploy
+  (2026-10-18: ~13 h of 502s).
 
 ## UX principles
 

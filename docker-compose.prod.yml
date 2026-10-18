@@ -21,6 +21,11 @@ services:
       dockerfile: Dockerfile.prod
     container_name: mynvoice-backend
     restart: unless-stopped
+    # The host nginx proxies to this loopback port, never to the container IP: Docker hands out
+    # new IPs on a reboot (2026-10-18: every site on the VPS 502'd for ~13 h). Loopback only, so
+    # the internet still enters through the host nginx.
+    ports:
+      - "127.0.0.1:18101:8000"
     depends_on:
       db:
         condition: service_healthy
@@ -57,6 +62,11 @@ services:
         NEXT_PUBLIC_STRIPE_URL: https://buy.stripe.com/3cI00l4Vs1Eg3kj3KlfIs00
     container_name: mynvoice-frontend
     restart: unless-stopped
+    # The host nginx proxies to this loopback port, never to the container IP: Docker hands out
+    # new IPs on a reboot (2026-10-18: every site on the VPS 502'd for ~13 h). Loopback only, so
+    # the internet still enters through the host nginx.
+    ports:
+      - "127.0.0.1:18100:3000"
     depends_on:
       - backend
     labels:
