@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
 
 const LINKS = [
   { href: "#work", label: "How it works" },
-  { href: "#features", label: "Features" },
+  { href: "#modules", label: "Modules" },
   { href: "#insight", label: "Dashboard" },
   { href: "#pricing", label: "Pricing" },
 ];

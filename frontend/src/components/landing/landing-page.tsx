@@ -7,8 +7,8 @@
    graphite and light so the page breathes:
 
      hero (graphite) → ticker (graphite) → proof (light) → story (graphite)
-     → features (light) → dashboard (light) → pricing (graphite)
-     → faq (light) → footer (graphite)
+     → modules (light) → system (graphite) → dashboard (light)
+     → pricing (graphite) → faq (light) → footer (graphite)
 
    Brass is never a large fill anywhere on this page — it lives in the
    auroras, hairlines, accent words and solid buttons only.
@@ -20,7 +20,8 @@ import { LandingNav } from "@/components/landing/nav";
 import { Hero } from "@/components/landing/hero";
 import { Ticker, Proof } from "@/components/landing/bands";
 import { Story } from "@/components/landing/story";
-import { Features } from "@/components/landing/features";
+import { Modules } from "@/components/landing/modules";
+import { System } from "@/components/landing/system";
 import { Insight } from "@/components/landing/insight";
 import { Pricing } from "@/components/landing/pricing";
 import { Faq } from "@/components/landing/faq";
@@ -48,7 +49,8 @@ export function LandingPage() {
           <Ticker />
           <Proof />
           <Story />
-          <Features />
+          <Modules />
+          <System />
           <Insight />
           <Pricing />
           <Faq />
