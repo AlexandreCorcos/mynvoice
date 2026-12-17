@@ -30,6 +30,7 @@ import { MetricCard } from "@/components/app/metric";
 import { SegmentedControl } from "@/components/app/segmented-control";
 import { ChartLegend, GroupedBarChart, RankedList } from "@/components/app/charts";
 import EmptyState from "@/components/ui/empty-state";
+import { ReportBuilder } from "./report-builder";
 
 /* ------------------------------------------------------------------ */
 /* Types                                                               */
@@ -51,7 +52,7 @@ type ClientRevenue = {
 };
 
 type ExpenseCategoryRow = {
-  category: string | null;
+  category_name: string | null;
   total: number;
   count: number;
 };
@@ -69,6 +70,7 @@ type ReportData = {
 };
 
 type Period = "month" | "quarter" | "year";
+type Tab = "overview" | "builder";
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -80,6 +82,7 @@ export default function ReportsPage() {
   const { user } = useAuth();
   const currency = user?.currency || "GBP";
 
+  const [tab, setTab] = useState<Tab>("overview");
   const [period, setPeriod] = useState<Period>("month");
   const [year, setYear] = useState(CURRENT_YEAR);
   const [data, setData] = useState<ReportData | null>(null);
@@ -120,6 +123,38 @@ export default function ReportsPage() {
     (p) => num(p.invoiced) > 0 || num(p.received) > 0 || num(p.outstanding) > 0
   );
 
+  const header = (
+    <>
+      <PageHeader
+        eyebrow="Reports"
+        title={tab === "overview" ? "What the year actually did." : "Your report, your filters."}
+        subtitle={
+          tab === "overview"
+            ? "Billed against collected, who it came from, and what it cost to earn."
+            : "Pick the clients, the dates and the statuses — then take it away as PDF or Excel."
+        }
+      />
+      <SegmentedControl<Tab>
+        layoutId="report-tab"
+        value={tab}
+        onChange={setTab}
+        options={[
+          { value: "overview", label: "Overview" },
+          { value: "builder", label: "Build a report" },
+        ]}
+      />
+    </>
+  );
+
+  if (tab === "builder") {
+    return (
+      <div className="space-y-6">
+        {header}
+        <ReportBuilder currency={currency} />
+      </div>
+    );
+  }
+
   if (loading && !data) {
     return (
       <div className="space-y-6">
@@ -137,11 +172,7 @@ export default function ReportsPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        eyebrow="Reports"
-        title="What the year actually did."
-        subtitle="Billed against collected, who it came from, and what it cost to earn."
-      />
+      {header}
 
       {/* ── period controls ──────────────────────────────────────── */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -308,7 +339,7 @@ export default function ReportsPage() {
                 .sort((a, b) => num(b.total) - num(a.total))
                 .slice(0, 6)
                 .map((c) => ({
-                  label: c.category ?? "Uncategorised",
+                  label: c.category_name ?? "Uncategorised",
                   value: num(c.total),
                   caption: `${c.count} ${c.count === 1 ? "entry" : "entries"}`,
                 }))}

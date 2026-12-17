@@ -1,3 +1,4 @@
+from datetime import date
 from decimal import Decimal
 from uuid import UUID
 
@@ -41,3 +42,40 @@ class ReportsResponse(BaseModel):
     revenue_by_client: list[RevenueByClient]
     expenses_by_category: list[ExpensesByCategory]
     summary: ReportSummary
+
+
+# ---- The filtered invoice report (report builder) ----
+
+
+class InvoiceReportRow(BaseModel):
+    id: UUID
+    invoice_number: str
+    reference: str | None
+    client_id: UUID | None
+    client_name: str | None
+    status: str
+    issue_date: date
+    due_date: date
+    payment_date: date | None
+    currency: str
+    subtotal: Money
+    tax_amount: Money
+    total: Money
+    amount_paid: Money
+    balance_due: Money
+
+
+class InvoiceReportTotals(BaseModel):
+    currency: str
+    count: int
+    cancelled_count: int
+    subtotal: Money
+    tax_amount: Money
+    total: Money
+    amount_paid: Money
+    balance_due: Money
+
+
+class InvoiceReportResponse(BaseModel):
+    rows: list[InvoiceReportRow]
+    totals: list[InvoiceReportTotals]
